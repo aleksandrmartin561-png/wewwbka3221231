@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Modern Calculator</title>
+    <style>
+        body {
+            background-color: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        .calc-body {
+            background-color: #fff;
+            width: 320px;
+            padding: 20px;
+            border-radius: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        #display {
+            width: 100%;
+            height: 100px;
+            font-size: 48px;
+            text-align: right;
+            border: none;
+            outline: none;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        /* Сообщение о дне рождения */
+        #birthday-msg {
+            color: #28a745;
+            font-size: 24px;
+            text-align: center;
+            display: none;
+            margin-bottom: 10px;
+        }
+
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+
+        button {
+            height: 65px;
+            border-radius: 50%;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            transition: background 0.2s;
+            background-color: #f0f0f0;
+            color: #000;
+        }
+
+        button:active {
+            transform: scale(0.95);
+        }
+
+        /* Стили как на фото */
+        .operator { background-color: #7a7a7a; color: white; }
+        .equals { background-color: #1ed700; color: white; border-radius: 40px; }
+        .clear { background-color: #e0e0e0; }
+    </style>
+</head>
+<body>
+
+<div class="calc-body">
+    <div id="birthday-msg">Hello World ("print")</div>
+    <input type="text" id="display" placeholder="0" readonly>
+    
+    <div class="buttons">
+        <button class="clear" onclick="clearDisplay()">C</button>
+        <button onclick="appendToDisplay('(')">( )</button>
+        <button onclick="appendToDisplay('%')">%</button>
+        <button class="operator" onclick="appendToDisplay('/')">÷</button>
+        
+        <button onclick="appendToDisplay('7')">7</button>
+        <button onclick="appendToDisplay('8')">8</button>
+        <button onclick="appendToDisplay('9')">9</button>
+        <button class="operator" onclick="appendToDisplay('*')">×</button>
+        
+        <button onclick="appendToDisplay('4')">4</button>
+        <button onclick="appendToDisplay('5')">5</button>
+        <button onclick="appendToDisplay('6')">6</button>
+        <button class="operator" onclick="appendToDisplay('-')">−</button>
+        
+        <button onclick="appendToDisplay('1')">1</button>
+        <button onclick="appendToDisplay('2')">2</button>
+        <button onclick="appendToDisplay('3')">3</button>
+        <button class="operator" onclick="appendToDisplay('+')">+</button>
+        
+        <button onclick="appendToDisplay('0')">0</button>
+        <button onclick="appendToDisplay('.')">,</button>
+        <button style="grid-column: span 2;" class="equals" onclick="calculate()">=</button>
+    </div>
+</div>
+
+<script>
+    const display = document.getElementById('display');
+    const bdayMsg = document.getElementById('birthday-msg');
+
+    function appendToDisplay(input) {
+        bdayMsg.style.display = 'none'; 
+        display.value += input;
+    }
+
+    function clearDisplay() {
+        display.value = "";
+        bdayMsg.style.display = 'none';
+    }
+
+    function calculate() {
+        const expression = display.value;
+
+        // Наша секретная проверка
+        if (expression === "2+2") {
+            display.value = "";
+            bdayMsg.style.display = "block";
+            return;
+        }
+
+        try {
+            // eval выполняет математику
+            display.value = eval(expression);
+        } catch (error) {
+            display.value = "Ошибка";
+        }
+    }
+</script>
+
+</body>
+</html>
